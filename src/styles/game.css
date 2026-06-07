@@ -1,0 +1,440 @@
+/* ═══════════════════════════════════════════════════════════════════════════ */
+/* PIXEL ART GAME THEME — all overrides scoped to [data-theme="game"]         */
+/* ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Scanline overlay ─────────────────────────────────────────────────────── */
+[data-theme="game"] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.035) 0px,
+    rgba(0, 0, 0, 0.035) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ── Pixel grid background ────────────────────────────────────────────────── */
+[data-theme="game"] #root {
+  background-image:
+    linear-gradient(rgba(212, 175, 55, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 175, 55, 0.025) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* ── Zero border-radius on all UI primitives ─────────────────────────────── */
+[data-theme="game"] .glass,
+[data-theme="game"] .glass-input,
+[data-theme="game"] .card,
+[data-theme="game"] .btn,
+[data-theme="game"] .input,
+[data-theme="game"] .search,
+[data-theme="game"] .pill,
+[data-theme="game"] .tag,
+[data-theme="game"] .avatar,
+[data-theme="game"] .badge-slot,
+[data-theme="game"] .game-panel,
+[data-theme="game"] .xp-bar-track,
+[data-theme="game"] .xp-bar-fill,
+[data-theme="game"] .lvl-badge,
+[data-theme="game"] .presence,
+[data-theme="game"] .dot {
+  border-radius: 0 !important;
+}
+
+/* ── Typography: Press Start 2P for all UI chrome ────────────────────────── */
+[data-theme="game"] .ss-display {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  line-height: 2;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+}
+[data-theme="game"] .ss-h1 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  line-height: 2;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+}
+[data-theme="game"] .ss-h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  line-height: 2;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+}
+[data-theme="game"] .ss-micro {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  line-height: 1.8;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+[data-theme="game"] .ss-caption {
+  font-size: 11px;
+}
+
+/* ── Glass panels → flat opaque pixel panels ─────────────────────────────── */
+[data-theme="game"] .glass {
+  background: rgba(13, 11, 30, 0.98);
+  border: 3px solid var(--game-gold);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 4px 4px 0 0 rgba(0, 0, 0, 0.9), inset 1px 1px 0 0 rgba(255, 255, 255, 0.07);
+}
+
+[data-theme="game"] .glass-input {
+  background: rgba(13, 11, 30, 0.97);
+  border: 2px solid rgba(212, 175, 55, 0.5);
+  backdrop-filter: none;
+}
+
+/* ── Cards ────────────────────────────────────────────────────────────────── */
+[data-theme="game"] .card {
+  background: rgba(20, 15, 40, 0.97);
+  border: 2px solid rgba(212, 175, 55, 0.5);
+  box-shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.85);
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+[data-theme="game"] .btn {
+  background: rgba(20, 15, 40, 0.95);
+  border: 2px solid rgba(212, 175, 55, 0.5);
+  color: var(--text-primary);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  transition: none;
+  box-shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.85);
+  height: 38px;
+}
+[data-theme="game"] .btn:hover {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: var(--game-gold);
+  box-shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.85);
+}
+[data-theme="game"] .btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+[data-theme="game"] .btn--sm {
+  font-size: 6px;
+  height: 28px;
+  padding: 0 10px;
+  box-shadow: 2px 2px 0 0 rgba(0, 0, 0, 0.85);
+}
+[data-theme="game"] .btn--sm:active {
+  transform: translate(2px, 2px);
+}
+[data-theme="game"] .btn--primary {
+  background: var(--game-gold);
+  color: #0D0B1E;
+  border-color: #F5CC50;
+  box-shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.85);
+}
+[data-theme="game"] .btn--primary:hover {
+  background: var(--accent-hover);
+  border-color: #F5CC50;
+}
+[data-theme="game"] .btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+[data-theme="game"] .btn--ghost:hover {
+  background: rgba(212, 175, 55, 0.08);
+  border-color: rgba(212, 175, 55, 0.3);
+  box-shadow: none;
+}
+[data-theme="game"] .btn--icon {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+}
+
+/* ── Inputs ──────────────────────────────────────────────────────────────── */
+[data-theme="game"] .input {
+  background: rgba(10, 8, 24, 0.95);
+  border: 2px solid rgba(212, 175, 55, 0.4);
+  color: var(--text-primary);
+  height: 38px;
+  padding: 0 10px;
+  box-shadow: inset 2px 2px 0 0 rgba(0, 0, 0, 0.6);
+  transition: none;
+  font-size: 13px;
+}
+[data-theme="game"] .input:focus {
+  outline: none;
+  border-color: var(--game-gold);
+  box-shadow: inset 2px 2px 0 0 rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(212, 175, 55, 0.2);
+}
+[data-theme="game"] textarea.input {
+  height: auto;
+  padding: 8px 10px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+/* ── Search bar ───────────────────────────────────────────────────────────── */
+[data-theme="game"] .search {
+  background: rgba(10, 8, 24, 0.95);
+  border: 2px solid rgba(212, 175, 55, 0.4);
+  box-shadow: inset 2px 2px 0 0 rgba(0, 0, 0, 0.5);
+}
+
+/* ── Avatar — square pixel frame ─────────────────────────────────────────── */
+[data-theme="game"] .avatar {
+  image-rendering: pixelated;
+  border: 2px solid var(--game-gold) !important;
+  box-shadow: 2px 2px 0 0 rgba(0, 0, 0, 0.8);
+}
+
+/* ── Presence dot — square ───────────────────────────────────────────────── */
+[data-theme="game"] .presence {
+  width: 7px;
+  height: 7px;
+  border: 2px solid #0D0B1E;
+}
+
+/* ── Pills ───────────────────────────────────────────────────────────────── */
+[data-theme="game"] .pill {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  border-width: 2px;
+  padding: 4px 8px;
+  letter-spacing: 0.04em;
+}
+
+/* ── Tags ────────────────────────────────────────────────────────────────── */
+[data-theme="game"] .tag {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 6px;
+  border-width: 2px;
+  padding: 4px 7px;
+  letter-spacing: 0.04em;
+}
+
+/* ── Divider ─────────────────────────────────────────────────────────────── */
+[data-theme="game"] .div {
+  height: 2px;
+  background: rgba(212, 175, 55, 0.25);
+}
+
+/* ── Scrollbars — chunky gold ─────────────────────────────────────────────── */
+[data-theme="game"] .ss-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--game-gold) rgba(13, 11, 30, 0.6);
+}
+[data-theme="game"] .ss-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+[data-theme="game"] .ss-scroll::-webkit-scrollbar-track {
+  background: rgba(13, 11, 30, 0.6);
+  border-left: 1px solid rgba(212, 175, 55, 0.2);
+}
+[data-theme="game"] .ss-scroll::-webkit-scrollbar-thumb {
+  background: var(--game-gold);
+  border: 2px solid #0D0B1E;
+}
+
+/* ── Select elements ─────────────────────────────────────────────────────── */
+[data-theme="game"] select {
+  border-radius: 0 !important;
+  background: rgba(10, 8, 24, 0.95);
+  border: 2px solid rgba(212, 175, 55, 0.4);
+  color: var(--text-primary);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  box-shadow: inset 2px 2px 0 0 rgba(0, 0, 0, 0.6);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════ */
+/* GAME COMPONENT CLASSES (used across all themes, styled for pixel)          */
+/* ═══════════════════════════════════════════════════════════════════════════ */
+
+.game-panel {
+  background: rgba(13, 11, 30, 0.97);
+  border: 3px solid var(--game-gold, #D4AF37);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 0 rgba(0, 0, 0, 0.9), inset 1px 1px 0 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Inner accent line (NES dialog double-border effect) */
+.game-panel::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  pointer-events: none;
+}
+.game-panel {
+  position: relative;
+}
+
+.game-banner {
+  font-family: 'Press Start 2P', monospace;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  background: linear-gradient(135deg, #F5CC50, #D4AF37, #F5CC50);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gold utilities */
+.gold-border {
+  border: 2px solid var(--game-gold, #D4AF37) !important;
+  box-shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.8);
+}
+
+.gold-ring {
+  border: 3px solid var(--game-gold, #D4AF37) !important;
+  box-shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.8), inset 0 0 0 2px rgba(212, 175, 55, 0.2);
+}
+
+/* ── XP Bar — chunky pixel blocks ─────────────────────────────────────────── */
+.xp-bar-track {
+  height: 12px;
+  border-radius: 0;
+  background: rgba(10, 8, 24, 0.9);
+  border: 2px solid rgba(212, 175, 55, 0.5);
+  overflow: hidden;
+  box-shadow: inset 1px 1px 0 0 rgba(0, 0, 0, 0.6);
+}
+
+.xp-bar-fill {
+  height: 100%;
+  border-radius: 0;
+  background: var(--xp-bar-fill, linear-gradient(90deg, #C99A3F, #F5CC50, #C99A3F));
+  background-size: 200% 100%;
+  animation: xp-shimmer 2.5s steps(8, end) infinite;
+  transition: width 0.15s steps(6, end);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+}
+
+@keyframes xp-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: 0 0; }
+}
+
+/* ── Level badge — pixel chip ─────────────────────────────────────────────── */
+.lvl-badge {
+  background: var(--game-purple, #6B48C8);
+  color: var(--game-gold, #D4AF37);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  font-weight: 400;
+  padding: 4px 8px;
+  border-radius: 0;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  border: 2px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 2px 2px 0 0 rgba(0, 0, 0, 0.8);
+}
+
+/* ── Aura companion — keep organic (ghost must stay round) ────────────────── */
+@keyframes aura-float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes aura-glow-pulse {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1; }
+}
+
+@keyframes sparkle-spin {
+  0%   { transform: rotate(0deg) translateX(12px) rotate(0deg); opacity: 0.8; }
+  100% { transform: rotate(360deg) translateX(12px) rotate(-360deg); opacity: 0.3; }
+}
+
+/* ── Badge slot — pixel frame ─────────────────────────────────────────────── */
+.badge-slot {
+  width: 72px;
+  height: 72px;
+  border-radius: 0;
+  border: 3px solid rgba(212, 175, 55, 0.45);
+  background: rgba(13, 11, 30, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: default;
+  box-shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.8);
+  transition: none;
+}
+
+.badge-slot--earned {
+  border-color: var(--game-gold);
+  box-shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.8), 0 0 12px rgba(212, 175, 55, 0.25);
+}
+
+.badge-slot--empty {
+  border-style: dashed;
+  border-color: rgba(212, 175, 55, 0.2);
+  box-shadow: none;
+}
+
+/* ── Game button variant ──────────────────────────────────────────────────── */
+.btn--game {
+  background: rgba(20, 15, 40, 0.95);
+  border: 2px solid var(--game-gold, #D4AF37);
+  color: var(--game-gold, #D4AF37);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.85);
+  transition: none;
+}
+
+.btn--game:hover {
+  background: rgba(212, 175, 55, 0.12);
+  box-shadow: 3px 3px 0 0 rgba(0, 0, 0, 0.85);
+}
+
+.btn--game:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+/* ── XP Toast — pixel rise ────────────────────────────────────────────────── */
+@keyframes xp-toast-rise {
+  0%   { opacity: 0;   transform: translateY(0); }
+  10%  { opacity: 1;   transform: translateY(-6px); }
+  70%  { opacity: 1;   transform: translateY(-18px); }
+  100% { opacity: 0;   transform: translateY(-30px); }
+}
+
+.xp-toast {
+  animation: xp-toast-rise 2.2s steps(10, end) forwards;
+  pointer-events: none;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  color: var(--game-gold);
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+}
+
+/* ── Level up modal card ──────────────────────────────────────────────────── */
+@keyframes lvlup-in {
+  0%   { transform: scale(0.6) translateY(16px); opacity: 0; }
+  40%  { transform: scale(1.06) translateY(-4px); opacity: 1; }
+  70%  { transform: scale(0.98) translateY(1px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.lvlup-card {
+  animation: lvlup-in 0.5s steps(5, end) forwards;
+  border: 4px solid var(--game-gold, #D4AF37);
+  border-radius: 0;
+  box-shadow: 6px 6px 0 0 rgba(0, 0, 0, 0.9), 0 0 30px rgba(212, 175, 55, 0.25);
+}
